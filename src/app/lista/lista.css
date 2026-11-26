@@ -1,3 +1,49 @@
+form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+input[type="text"],
+input:not([type]) {
+  flex: 1;
+  padding: 8px;
+  border: 2px solid #66bb6a;
+  border-radius: 6px;
+}
+
+button {
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1b5e20;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: white;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+}
+
+li span {
+  flex: 1;
+}
+
 .concluido {
   text-decoration: line-through;
   color: gray;
