@@ -1,0 +1,14 @@
+<form (ngSubmit)="adicionar()">
+  <input name="novoItem" [(ngModel)]="novoItem" placeholder="Nome do item" />
+  <button type="submit">Adicionar</button>
+</form>
+
+<ul>
+  @for (item of itens; track $index) {
+    <li>
+      <input type="checkbox" [(ngModel)]="item.concluido" (change)="salvar()" name="concluido{{ $index }}" />
+      <span [class.concluido]="item.concluido">{{ item.nome }}</span>
+      <button type="button" (click)="remover($index)">Remover</button>
+    </li>
+  }
+</ul>
