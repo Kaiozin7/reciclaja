@@ -1,42 +1,37 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Itens } from '../itens';
+import { ItemLista } from '../item/item';
 
 @Component({
   selector: 'app-lista',
-  imports: [FormsModule],
+  imports: [FormsModule, ItemLista],
   templateUrl: './lista.html',
   styleUrl: './lista.css',
 })
 export class Lista {
-  itens: { nome: string; concluido: boolean }[] = [];
+  servico = inject(Itens);
   novoItem = '';
 
-  constructor() {
-    const salvo = localStorage.getItem('itens');
-    if (salvo) {
-      this.itens = JSON.parse(salvo);
-    } else {
-      this.itens = [
-        { nome: 'Garrafa PET', concluido: false },
-        { nome: 'Caixa de papelão', concluido: false },
-        { nome: 'Pilhas usadas', concluido: false },
-      ];
-    }
+  get itens() {
+    return this.servico.itens;
   }
 
-  salvar() {
-    localStorage.setItem('itens', JSON.stringify(this.itens));
+    get reciclados() {
+    return this.itens.filter((item) => item.concluido).length;
   }
 
-  adicionar() {
+  adicionar() { //essa função é chamada quando o usuário clica no botão de adicionar, e ela chama o método adicionar do serviço Itens, passando o nome do novo item
     if (this.novoItem.trim() === '') return;
-    this.itens.push({ nome: this.novoItem.trim(), concluido: false });
+    this.servico.adicionar(this.novoItem.trim());
     this.novoItem = '';
-    this.salvar();
   }
 
-  remover(posicao: number) {
-    this.itens.splice(posicao, 1);
-    this.salvar();
+  alternar(posicao: number) { //essa função é chamada quando o usuário clica no checkbox ou no span do item, e ela chama o método alternar do serviço Itens, passando a posição do item na lista
+    this.servico.alternar(posicao);
+  }
+
+  remover(posicao: number) { //essa função é chamada quando o usuário clica no botão de remover, e ela chama o método remover do serviço Itens, passando a posição do item na lista
+    this.servico.remover(posicao);
   }
 }

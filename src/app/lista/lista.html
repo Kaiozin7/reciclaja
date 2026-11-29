@@ -1,14 +1,22 @@
-<form (ngSubmit)="adicionar()">
+<form (ngSubmit)="adicionar()"> <!-- acontece quando o formulário é enviado -->
   <input name="novoItem" [(ngModel)]="novoItem" placeholder="Nome do item" />
   <button type="submit">Adicionar</button>
 </form>
+<p class="contador">♻️ Você já reciclou {{ reciclados }} de {{ itens.length }} itens</p>
+
+@if (itens.length > 0 && reciclados === itens.length) {
+  <p class="contador">🎉 Parabéns, você concluiu todos os itens!</p>
+}
 
 <ul>
-  @for (item of itens; track $index) {
+  @for (item of itens; track $index) { <!-- para cada item da lista, renderiza o componente item -->
     <li>
-      <input type="checkbox" [(ngModel)]="item.concluido" (change)="salvar()" name="concluido{{ $index }}" />
-      <span [class.concluido]="item.concluido">{{ item.nome }}</span>
-      <button type="button" (click)="remover($index)">Remover</button>
+      <!-- quando o item for clicado-->
+      <app-item 
+        [item]="item"
+        (alternou)="alternar($index)"
+        (removeu)="remover($index)"
+      />
     </li>
   }
 </ul>

@@ -48,3 +48,7 @@ li span {
   text-decoration: line-through;
   color: gray;
 }
+.contador {
+  text-align: center;
+  font-weight: bold;
+}

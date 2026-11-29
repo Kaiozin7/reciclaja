@@ -1,0 +1,3 @@
+<input type="checkbox" [checked]="item().concluido" (change)="alternou.emit()" /> <!-- ao clicar no checkbox, emite o evento alternou -->
+<span [class.concluido]="item().concluido">{{ item().nome }}</span> <!-- ao clicar no span, emite o evento alternou-->
+<button type="button" (click)="removeu.emit()">Remover</button> <!-- ao clicar no botão, emite o evento removeu -->
